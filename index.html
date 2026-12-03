@@ -70,6 +70,17 @@ main{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 #cnt{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0;margin:0 0 8px;opacity:1;font-weight:600}
 @media (max-width:420px){main{padding:14px 12px 40px}h1{font-size:1.7rem}.big{font-size:1.5rem}.read{font-size:1.15rem;padding:14px}.flash{gap:8px}}
 .logo{width:60px;height:60px;display:block;margin:4px 0 6px;border-radius:14px}
+
+.help{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;margin:6px 0 14px;box-shadow:4px 4px 0 var(--ink)}
+.help .hh{font-size:1.25rem}
+.help .note{margin:8px 0 10px;line-height:1.5}
+.help .gapq{font:1.25rem/1.5 Georgia,serif;font-weight:700;margin:4px 0 8px}
+.help .opts{margin-top:8px;grid-template-columns:1fr 1fr 1fr}
+.help .opts button{text-align:center;padding:14px 6px}
+.help .opts button:disabled{opacity:.55}
+.mini{padding:2px 10px;border-radius:8px;margin-left:6px}
+.help p.ok{border:0;background:none;font-weight:700;margin:6px 0 0}
+@media (max-width:420px){.help .opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -153,13 +164,44 @@ function read(i){
 }
 function qs(i,mode){
   var L=A.lessons[i],W=L.words,all=A.lessons.reduce(function(a,l){return a.concat(l.words)},[]);
-  if(mode==='quiz')return sh(W).map(function(w){var o=sh(all.filter(function(x){return x.tr!==w.tr})).slice(0,3).map(function(x){return x.tr});return{p:w.en,say:w.en,t:'c',a:w.tr,o:sh(o.concat(w.tr))}});
-  if(mode==='listen')return sh(W).map(function(w){return{p:'Послушай и напиши',say:w.en,auto:1,t:'w',a:w.en}});
+  if(mode==='quiz')return sh(W).map(function(w){var o=sh(all.filter(function(x){return x.tr!==w.tr})).slice(0,3).map(function(x){return x.tr});return{w:w,p:w.en,say:w.en,t:'c',a:w.tr,o:sh(o.concat(w.tr))}});
+  if(mode==='listen')return sh(W).map(function(w){return{w:w,p:'Послушай и напиши',say:w.en,auto:1,t:'w',a:w.en}});
   var out=[];(L.text.match(/[^.!?]+[.!?]+["”]?\s*/g)||[]).forEach(function(s){
     var m=s.match(rx(W,'i'));if(!m)return;
     var w=W.filter(function(x){return x.en.toLowerCase()===m[1].toLowerCase()})[0];
-    out.push({p:s.replace(m[0],'_____').trim(),t:'w',a:m[0],h:'Подсказка: '+w.tr})});
+    out.push({w:w,p:s.replace(m[0],'_____').trim(),t:'w',a:m[0],h:'Подсказка: '+w.tr})});
   return sh(out);
+}
+
+function helpTasks(L,w){
+  var base=(w.fill||[]).slice(0,2);
+  if(base.length)return base;
+  var out=[],re=new RegExp('\\b'+w.en+'\\b','i');
+  (L.text.match(/[^.!?]+[.!?]+["”]?\s*/g)||[]).forEach(function(s){
+    if(out.length<2&&re.test(s))out.push({s:s.trim().replace(re,'___'),a:w.en.toLowerCase()})});
+  return out;
+}
+function helpOpts(L,w,a){
+  var pool=L.words.filter(function(x){return x.en.toLowerCase()!==a&&(!w.p||!x.p||x.p!==w.p)});
+  if(pool.length<2)pool=L.words.filter(function(x){return x.en.toLowerCase()!==a});
+  return sh(sh(pool).slice(0,2).map(function(x){return x.en.toLowerCase()}).concat(a));
+}
+function help(L,w,box,finish){
+  var T=helpTasks(L,w),k=0;
+  box.hidden=false;
+  function head(){return '<div class="hh"><b>'+w.en+'</b> — '+w.tr+' <button class="mini" id="hsp">🔊</button></div>'+(w.note?'<p class="note">'+w.note+'</p>':'')}
+  function step(){
+    if(k>=T.length){box.innerHTML=head()+(T.length?'<p class="ok">Молодец! Теперь это слово запомнится лучше.</p>':'');
+      var s=document.getElementById('hsp');if(s)s.onclick=function(){speak(w.en)};finish();return}
+    var t=T[k],o=helpOpts(L,w,t.a);
+    box.innerHTML=head()+'<p class="hint">Заполни пропуск ('+(k+1)+' из '+T.length+'):</p><p class="gapq">'+t.s+'</p><div class="opts">'+o.map(function(x){return '<button data-h="'+x+'">'+x+'</button>'}).join('')+'</div>';
+    document.getElementById('hsp').onclick=function(){speak(w.en)};
+    box.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){
+      if(b.dataset.h===t.a){b.className='ok';box.querySelectorAll('[data-h]').forEach(function(x){x.disabled=true});speak(t.s.replace('___',t.a));setTimeout(function(){k++;step()},900)}
+      else{b.className='no';b.disabled=true}}});
+  }
+  step();
+  try{box.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 function run(i,mode){
   var Q=qs(i,mode),n=0,sc=0;
@@ -170,10 +212,11 @@ function run(i,mode){
       document.getElementById('again').onclick=function(){run(i,mode)};document.getElementById('mn').onclick=function(){menu(i)};return}
     var q=Q[n],done=false;
     root.innerHTML=back(i)+'<div class="bar"><i style="width:'+n/Q.length*100+'%"></i></div><p class="big">'+q.p+'</p>'+(q.say?'<button class="ghost" id="sp">🔊 Послушать</button>':'')+(q.h?'<p class="hint">'+q.h+'</p>':'')+
-      (q.t==='c'?'<div class="opts">'+q.o.map(function(o){return '<button data-o="'+o+'">'+o+'</button>'}).join('')+'</div>':'<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши по-английски">')+'<p id="fb"></p><div class="dock">'+(q.t==='c'?'':'<button class="main" id="ok">Проверить</button>')+'<button class="main" id="nx" hidden>Дальше</button></div>';
+      (q.t==='c'?'<div class="opts">'+q.o.map(function(o){return '<button data-o="'+o+'">'+o+'</button>'}).join('')+'</div>':'<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши по-английски">')+'<p id="fb"></p><div class="help" id="hp" hidden></div><div class="dock">'+(q.t==='c'?'':'<button class="main" id="ok">Проверить</button>')+'<button class="main" id="nx" hidden>Дальше</button></div>';
     document.getElementById('bk').onclick=function(){document.onkeydown=null;menu(i)};
     var fb=document.getElementById('fb'),nx=document.getElementById('nx');
-    function fin(good){done=true;if(good)sc++;fb.textContent=good?'Верно!':'Правильно: '+q.a;fb.className=good?'ok':'no';fb.style.background='none';var okb=document.getElementById('ok');if(okb)okb.hidden=true;nx.hidden=false;nx.focus()}
+    function fin(good){done=true;if(good)sc++;fb.textContent=good?'Верно!':'Правильно: '+q.a;fb.className=good?'ok':'no';fb.style.background='none';var okb=document.getElementById('ok');if(okb)okb.hidden=true;
+      if(good||!q.w){nx.hidden=false;nx.focus()}else{help(A.lessons[i],q.w,document.getElementById('hp'),function(){nx.hidden=false;nx.focus()})}}
     nx.onclick=function(){n++;show()};
     if(q.say){document.getElementById('sp').onclick=function(){speak(q.say)};if(q.auto)setTimeout(function(){speak(q.say)},300)}
     if(q.t==='c'){on('[data-o]',function(b){if(done)return;var good=b.dataset.o===q.a;b.className=good?'ok':'no';root.querySelectorAll('[data-o]').forEach(function(x){if(x.dataset.o===q.a)x.className='ok'});fin(good)})}
@@ -181,7 +224,7 @@ function run(i,mode){
       var chk=function(){if(done||!inp.value.trim())return;inp.disabled=true;fin(norm(inp.value)===norm(q.a))};
       document.getElementById('ok').onclick=chk;
       inp.onkeydown=function(e){if(e.key==='Enter')chk()};
-      document.onkeydown=function(e){if(e.key==='Enter'&&done)nx.click()}}
+      document.onkeydown=function(e){if(e.key==='Enter'&&done&&!nx.hidden)nx.click()}}
   }
   show();
 }
