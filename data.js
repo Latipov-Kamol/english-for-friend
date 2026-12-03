@@ -3,6 +3,7 @@
    Каждый урок: id (уникальный, не меняй после начала), title, date (ГГГГ-ММ-ДД),
    слова (en + tr, лучше 20 штук) и текст, где эти слова используются.
    Необязательно у слова: note (пояснение, которое видно после ошибки), fill (задания с пропуском ___),
+   why (почему слово подходит в предложении: ключ — предложение целиком, значение — объяснение),
    p (часть речи: v глагол, a прилагательное, d наречие, n существительное — чтобы варианты ответа не путались).
    Новый урок проще всего сделать на странице admin.html — она сама напишет блок кода.
    Слова в тексте пиши в той же форме (допустимы окончания -s, -ed, -ing). */
@@ -38,7 +39,24 @@ window.APP = {
         { en: "every", tr: "каждый", note: "Каждый. «Every day» — «каждый день». После every слово стоит в единственном числе." }
       ],
       text: "Anna wants to travel to London. It is a new country for her. She knows that English is important, because people there speak English every day. Anna has a good friend, Tom. Tom is a teacher. He has an offer for her: \"Let's study together. I will help you.\" Anna says, \"I agree!\" At first, English is difficult. It is very different from her language. Anna makes a mistake, but Tom says, \"It is OK. Every person makes a mistake.\" Anna wants to learn more words, so they practice every evening. After one month, some words are easy. Anna is happy. Now she wants to travel and speak English with new friends.",
-      textTr: "Анна хочет поехать в Лондон. Для неё это новая страна. Она знает, что английский важен, потому что там люди говорят по-английски каждый день. У Анны есть хороший друг Том. Том — учитель. У него есть предложение для неё: «Давай учиться вместе. Я помогу тебе». Анна говорит: «Я согласна!» Сначала английский трудный. Он сильно отличается от её языка. Анна делает ошибку, но Том говорит: «Всё в порядке. Каждый человек делает ошибки». Анна хочет выучить больше слов, поэтому они практикуются каждый вечер. Через месяц некоторые слова становятся лёгкими. Анна счастлива. Теперь она хочет путешествовать и говорить по-английски с новыми друзьями."
+      textTr: "Анна хочет поехать в Лондон. Для неё это новая страна. Она знает, что английский важен, потому что там люди говорят по-английски каждый день. У Анны есть хороший друг Том. Том — учитель. У него есть предложение для неё: «Давай учиться вместе. Я помогу тебе». Анна говорит: «Я согласна!» Сначала английский трудный. Он сильно отличается от её языка. Анна делает ошибку, но Том говорит: «Всё в порядке. Каждый человек делает ошибки». Анна хочет выучить больше слов, поэтому они практикуются каждый вечер. Через месяц некоторые слова становятся лёгкими. Анна счастлива. Теперь она хочет путешествовать и говорить по-английски с новыми друзьями.",
+      why: {
+        "Anna wants to travel to London.": "Анна хочет поехать в Лондон. После «wants to» нужен глагол, то есть действие. Travel значит «путешествовать, ехать куда-то», а Лондон — место, куда она едет.",
+        "It is a new country for her.": "Лондон находится в другой стране, и для Анны она новая. Речь о целой стране, а не об одном городе. Country = страна.",
+        "She knows that English is important, because people there speak English every day.": "Эта часть объясняет причину: люди там говорят по-английски каждый день, значит, английский нужен. Нужное и нужное каждый день — это important (важный).",
+        "Anna has a good friend, Tom.": "Том назван по имени, и он тот, кого Анна хорошо знает и кому доверяет. Так называют человека, с которым дружат. Friend = друг.",
+        "Tom is a teacher.": "Дальше Том помогает Анне учиться, значит, у него такая профессия или роль. «Tom is a ___» — Том учитель. Teacher = учитель.",
+        "He has an offer for her: \"Let's study together.": "Том говорит: «Давай учиться вместе». Это то, что он предлагает Анне. «He has an ___» значит «У него есть предложение». Offer = предложение.",
+        "Anna says, \"I agree!\"": "Анна отвечает на предложение Тома. Когда с кем-то соглашаешься, говорят «I agree» («я согласна»).",
+        "At first, English is difficult.": "Помогает слово «At first» — «сначала». Сначала новый язык кажется трудным, а потом становится проще. Difficult = трудный.",
+        "It is very different from her language.": "Английский не похож на её родной язык. «Different from» значит «отличается от». Different = другой, отличающийся.",
+        "Anna makes a mistake, but Tom says, \"It is OK.": "Анна ошиблась, а Том её успокаивает: «Ничего страшного». Ошибка по-английски — mistake, а говорят «make a mistake».",
+        "Every person makes a mistake.\"": "Том говорит, что ошибаются все люди без исключения. Для «все, каждый» подходит every. Every = каждый.",
+        "Anna wants to learn more words, so they practice every evening.": "Анна хочет узнать больше слов, то есть выучить их. После «wants to» нужен глагол. Learn = учить, узнавать новое.",
+        "After one month, some words are easy.": "«After one month» значит, что прошёл месяц практики, и слова уже не пугают. Значит, они лёгкие. Easy = лёгкий.",
+        "Anna is happy.": "У Анны всё хорошо: занятия идут, слова становятся легче. Поэтому она радуется. Happy = счастливый.",
+        "Now she wants to travel and speak English with new friends.": "Теперь, когда Анна говорит лучше, она хочет поехать за границу и общаться с новыми друзьями. «Wants to travel» — хочет путешествовать."
+      }
     },
     {
       id: "day2",
@@ -67,7 +85,22 @@ window.APP = {
         { en: "again", tr: "снова", note: "Снова, ещё раз. «Say it again.» — «Скажи ещё раз». Стоит в конце фразы." }
       ],
       text: "My family lives in a big city. Every morning I begin my day with breakfast. Usually we eat bread and drink tea. Then I go to school with my sister and brother. The weather is nice today. My little sister has a question. She asks, \"Do you remember my birthday?\" I answer, \"Of course, I never forget it!\" Her birthday is on Saturday. We want to make a party at home. My brother will bring a gift. I will bring a cake. My sister is happy again.",
-      textTr: "Моя семья живёт в большом городе. Каждое утро я начинаю день с завтрака. Обычно мы едим хлеб и пьём чай. Потом я иду в школу с сестрой и братом. Сегодня хорошая погода. У моей младшей сестры есть вопрос. Она спрашивает: «Ты помнишь мой день рождения?» Я отвечаю: «Конечно, я никогда его не забуду!» Её день рождения в субботу. Мы хотим устроить дома праздник. Брат принесёт подарок. Я принесу торт. Сестра снова счастлива."
+      textTr: "Моя семья живёт в большом городе. Каждое утро я начинаю день с завтрака. Обычно мы едим хлеб и пьём чай. Потом я иду в школу с сестрой и братом. Сегодня хорошая погода. У моей младшей сестры есть вопрос. Она спрашивает: «Ты помнишь мой день рождения?» Я отвечаю: «Конечно, я никогда его не забуду!» Её день рождения в субботу. Мы хотим устроить дома праздник. Брат принесёт подарок. Я принесу торт. Сестра снова счастлива.",
+      why: {
+        "My family lives in a big city.": "«___ lives in a big city» — подлежащее, то есть те, кто живёт вместе в одном доме. Это семья. Family = семья.",
+        "Every morning I begin my day with breakfast.": "«Every ___ I begin my day» — речь о начале дня, а день начинается утром. Morning = утро.",
+        "Usually we eat bread and drink tea.": "Дальше рассказывается о привычке, о том, что происходит каждый день, а не один раз. Для «обычно» подходит usually.",
+        "Then I go to school with my sister and brother.": "Дети идут куда-то вместе с сестрой и братом, чтобы учиться. Место, куда ходят учиться, — школа. School = школа.",
+        "The weather is nice today.": "Рядом стоит nice («хорошая») и today («сегодня»). Хорошей бывает погода: солнце, тепло, нет дождя. Weather = погода.",
+        "My little sister has a question.": "«My little ___» — младшая девочка в семье, которая задаёт вопрос. Sister = сестра.",
+        "She asks, \"Do you remember my birthday?\"": "Сестра задаёт вопрос: «Ты помнишь мой день рождения?» Когда задают вопрос, говорят «she asks» («она спрашивает»).",
+        "I answer, \"Of course, I never forget it!\"": "Сестра задала вопрос, и рассказчик на него отвечает. «I answer» — «я отвечаю».",
+        "Her birthday is on Saturday.": "Сестра спрашивала про этот праздник, и у него есть дата — суббота. День, когда человек родился, — birthday.",
+        "We want to make a party at home.": "Для дня рождения дома хотят устроить праздник. «Make a party» — «устроить вечеринку». Party = вечеринка, праздник.",
+        "My brother will bring a gift.": "Сестра, у которой день рождения, уже упоминалась, и рядом с ней назван ещё один родной человек — брат. Он принесёт подарок. Brother = брат.",
+        "I will bring a cake.": "На праздник приносят подарки и угощения. «I will bring a cake» — «я принесу торт». Bring = приносить.",
+        "My sister is happy again.": "Речь о той самой сестре, для которой устраивают праздник. Ей приятно, поэтому она снова радуется. Sister = сестра."
+      }
     },
     {
       "id": "day3",
@@ -396,7 +429,24 @@ window.APP = {
         }
       ],
       "text": "Anna arrived in London. She was ready to speak English, but she was a little nervous. In a small cafe, she wanted to order lunch. The menu was long, and she could not decide. She asked the waiter, \"Can you recommend something?\" The waiter smiled and explained, \"The soup is very popular, especially in winter. I suggest the soup and a sandwich.\" Anna said, \"I prefer tea. Is it available?\" \"Of course,\" he said. \"But it is a little expensive today.\" \"It is OK,\" said Anna. \"I enjoy trying new things.\" The chairs were comfortable, so she stayed and prepared her notes. She forgot her pen, so she borrowed one from the waiter. Probably it was the best lunch of her trip. She managed to order alone! Actually, it was not necessary to be perfect. This was a great opportunity to improve her English.",
-      "textTr": "Анна приехала в Лондон. Она была готова говорить по-английски, но немного волновалась. В маленьком кафе она хотела заказать обед. Меню было длинное, и она не могла решить. Она спросила официанта: «Можете что-нибудь посоветовать?» Официант улыбнулся и объяснил: «Суп очень популярен, особенно зимой. Предлагаю суп и сэндвич». Анна сказала: «Я предпочитаю чай. Он есть?» «Конечно», — сказал он. «Но сегодня он немного дорогой». «Ничего страшного», — сказала Анна. «Мне нравится пробовать новое». Стулья были удобные, поэтому она осталась и подготовила свои заметки. Она забыла ручку, поэтому взяла одну у официанта. Наверное, это был лучший обед в её поездке. Ей удалось заказать самой! На самом деле, не обязательно быть идеальной. Это была отличная возможность улучшить свой английский."
+      "textTr": "Анна приехала в Лондон. Она была готова говорить по-английски, но немного волновалась. В маленьком кафе она хотела заказать обед. Меню было длинное, и она не могла решить. Она спросила официанта: «Можете что-нибудь посоветовать?» Официант улыбнулся и объяснил: «Суп очень популярен, особенно зимой. Предлагаю суп и сэндвич». Анна сказала: «Я предпочитаю чай. Он есть?» «Конечно», — сказал он. «Но сегодня он немного дорогой». «Ничего страшного», — сказала Анна. «Мне нравится пробовать новое». Стулья были удобные, поэтому она осталась и подготовила свои заметки. Она забыла ручку, поэтому взяла одну у официанта. Наверное, это был лучший обед в её поездке. Ей удалось заказать самой! На самом деле, не обязательно быть идеальной. Это была отличная возможность улучшить свой английский.",
+      why: {
+        "She was ready to speak English, but she was a little nervous.": "Анна приехала в Лондон и хочет говорить, но волнуется. «Was ___ to speak» значит «была готова говорить». Ready = готовый.",
+        "The menu was long, and she could not decide.": "Меню длинное, и выбрать трудно. «Could not decide» — «не могла решить». Decide = решить, выбрать.",
+        "She asked the waiter, \"Can you recommend something?\"": "Анна не знает, что заказать, и просит официанта посоветовать блюдо. Для просьбы о совете подходит recommend.",
+        "The waiter smiled and explained, \"The soup is very popular, especially in winter.": "Официант рассказывает про суп и объясняет, чем он хорош. «Explained» — «объяснил». Explain = объяснить.",
+        "I suggest the soup and a sandwich.\"": "Официант предлагает свою идею: взять суп и сэндвич. «I suggest» — «Предлагаю». Suggest = предлагать идею.",
+        "Anna said, \"I prefer tea.": "Анна выбирает чай из того, что есть. «I ___ tea» значит «Я больше люблю чай». Prefer = предпочитать.",
+        "Is it available?\"": "Анна спрашивает, есть ли чай, можно ли его заказать. «Is it ___?» — «Он есть в наличии?» Available = доступный, в наличии.",
+        "\"But it is a little expensive today.\"": "Официант предупреждает про цену. Если цена высокая, говорят expensive. Expensive = дорогой.",
+        "\"I enjoy trying new things.\"": "Анна не боится высокой цены, ей нравится пробовать новое. После enjoy глагол ставится с -ing: «enjoy trying».",
+        "The chairs were comfortable, so she stayed and prepared her notes.": "Анна осталась, потому что на стульях было приятно сидеть. Так говорят про удобные вещи. Comfortable = удобный.",
+        "She forgot her pen, so she borrowed one from the waiter.": "Анна забыла ручку и взяла её у официанта на время. «Borrowed» — «взяла взаймы». Borrow = брать на время.",
+        "Probably it was the best lunch of her trip.": "Анна сама не совсем уверена, но думает, что это был лучший обед. Для «наверное» подходит probably.",
+        "She managed to order alone!": "Анне было трудно, но у неё получилось заказать самой. «Managed to order» — «сумела заказать». Manage = суметь.",
+        "Actually, it was not necessary to be perfect.": "Анна только что поняла, что быть идеальной не нужно. Для «на самом деле» подходит actually.",
+        "This was a great opportunity to improve her English.": "Для Анны это шанс практиковать язык, и она им воспользовалась. «A great ___» — «отличная возможность». Opportunity = возможность."
+      }
     }
   ]
 };

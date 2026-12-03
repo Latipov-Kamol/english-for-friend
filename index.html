@@ -81,6 +81,10 @@ main{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 .mini{padding:2px 10px;border-radius:8px;margin-left:6px}
 .help p.ok{border:0;background:none;font-weight:700;margin:6px 0 0}
 @media (max-width:420px){.help .opts{grid-template-columns:1fr}}
+.help .filled{font:1.2rem/1.6 Georgia,serif;margin:0 0 8px}
+.help .filled mark{background:linear-gradient(transparent 38%,var(--mark) 38%);color:inherit;font-weight:700}
+.help .why{margin:0 0 12px;line-height:1.5;padding:10px 12px;background:#fff8d6;border-radius:10px}
+.help .hh{border-top:1px solid var(--line);padding-top:10px}
 </style>
 </head>
 <body>
@@ -169,7 +173,8 @@ function qs(i,mode){
   var out=[];(L.text.match(/[^.!?]+[.!?]+["”]?\s*/g)||[]).forEach(function(s){
     var m=s.match(rx(W,'i'));if(!m)return;
     var w=W.filter(function(x){return x.en.toLowerCase()===m[1].toLowerCase()})[0];
-    out.push({w:w,p:s.replace(m[0],'_____').trim(),t:'w',a:m[0],h:'Подсказка: '+w.tr})});
+    var full=s.trim(),why=(L.why&&L.why[full])||('В это предложение по смыслу подходит «'+w.en+'» — '+w.tr+'. Прочитай предложение целиком со словом на месте пропуска: так видно, что оно подходит.');
+    out.push({w:w,p:s.replace(m[0],'_____').trim(),t:'w',a:m[0],h:'Подсказка: '+w.tr,gap:1,why:why,filled:full.replace(m[0],'<mark>'+m[0]+'</mark>')})});
   return sh(out);
 }
 
@@ -186,10 +191,10 @@ function helpOpts(L,w,a){
   if(pool.length<2)pool=L.words.filter(function(x){return x.en.toLowerCase()!==a});
   return sh(sh(pool).slice(0,2).map(function(x){return x.en.toLowerCase()}).concat(a));
 }
-function help(L,w,box,finish){
-  var T=helpTasks(L,w),k=0;
+function help(L,w,box,finish,q){
+  var T=helpTasks(L,w).filter(function(t){return !(q&&q.gap&&t.s.replace(/_+/g,'_')===q.p.replace(/_+/g,'_'))}),k=0;
   box.hidden=false;
-  function head(){return '<div class="hh"><b>'+w.en+'</b> — '+w.tr+' <button class="mini" id="hsp">🔊</button></div>'+(w.note?'<p class="note">'+w.note+'</p>':'')}
+  function head(){var g=(q&&q.gap)?'<p class="filled">'+q.filled+'</p><p class="why"><b>Почему подходит именно это слово:</b> '+q.why+'</p>':'';return g+'<div class="hh"><b>'+w.en+'</b> — '+w.tr+' <button class="mini" id="hsp">🔊</button></div>'+(w.note?'<p class="note">'+w.note+'</p>':'')}
   function step(){
     if(k>=T.length){box.innerHTML=head()+(T.length?'<p class="ok">Молодец! Теперь это слово запомнится лучше.</p>':'');
       var s=document.getElementById('hsp');if(s)s.onclick=function(){speak(w.en)};finish();return}
@@ -216,7 +221,7 @@ function run(i,mode){
     document.getElementById('bk').onclick=function(){document.onkeydown=null;menu(i)};
     var fb=document.getElementById('fb'),nx=document.getElementById('nx');
     function fin(good){done=true;if(good)sc++;fb.textContent=good?'Верно!':'Правильно: '+q.a;fb.className=good?'ok':'no';fb.style.background='none';var okb=document.getElementById('ok');if(okb)okb.hidden=true;
-      if(good||!q.w){nx.hidden=false;nx.focus()}else{help(A.lessons[i],q.w,document.getElementById('hp'),function(){nx.hidden=false;nx.focus()})}}
+      if(good||!q.w){nx.hidden=false;nx.focus()}else{help(A.lessons[i],q.w,document.getElementById('hp'),function(){nx.hidden=false;nx.focus()},q)}}
     nx.onclick=function(){n++;show()};
     if(q.say){document.getElementById('sp').onclick=function(){speak(q.say)};if(q.auto)setTimeout(function(){speak(q.say)},300)}
     if(q.t==='c'){on('[data-o]',function(b){if(done)return;var good=b.dataset.o===q.a;b.className=good?'ok':'no';root.querySelectorAll('[data-o]').forEach(function(x){if(x.dataset.o===q.a)x.className='ok'});fin(good)})}
