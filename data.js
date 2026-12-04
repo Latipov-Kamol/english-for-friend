@@ -5,6 +5,8 @@
    Необязательно у слова: note (пояснение, которое видно после ошибки), fill (задания с пропуском ___),
    why (почему слово подходит в предложении: ключ — предложение целиком, значение — объяснение),
    p (часть речи: v глагол, a прилагательное, d наречие, n существительное — чтобы варианты ответа не путались).
+   dialog (мини-диалог, 3–4 реплики): [{ scene?, them, themTr, opts: [правильный, неправильный, неправильный], tr, why }].
+   Первый вариант в opts — всегда правильный (на экране варианты перемешиваются). Без dialog режим просто не показывается.
    Новый урок проще всего сделать на странице admin.html — она сама напишет блок кода.
    Слова в тексте пиши в той же форме (допустимы окончания -s, -ed, -ing). */
 window.APP = {
@@ -56,7 +58,21 @@ window.APP = {
         "After one month, some words are easy.": "«After one month» значит, что прошёл месяц практики, и слова уже не пугают. Значит, они лёгкие. Easy = лёгкий.",
         "Anna is happy.": "У Анны всё хорошо: занятия идут, слова становятся легче. Поэтому она радуется. Happy = счастливый.",
         "Now she wants to travel and speak English with new friends.": "Теперь, когда Анна говорит лучше, она хочет поехать за границу и общаться с новыми друзьями. «Wants to travel» — хочет путешествовать."
-      }
+      },
+      dialog: [
+        { scene: "Кафе. Ты встречаешь друга Тома.", them: "Hi! Why do you study English?", themTr: "Привет! Почему ты учишь английский?",
+          opts: ["Because I want to travel to London.", "Because I am a teacher.", "Yes, it is easy."],
+          tr: "Потому что я хочу поехать в Лондон.", why: "Том спрашивает Why — «почему». На «почему» отвечаем словом because — «потому что». Учитель здесь Том, а не ты." },
+        { them: "English is important. Let's practice together every day.", themTr: "Английский важен. Давай тренироваться вместе каждый день.",
+          opts: ["I agree! It is a good offer.", "I agree a mistake.", "Together is my country."],
+          tr: "Я согласна! Это хорошее предложение.", why: "Том что-то предлагает. Если ты согласна, скажи «I agree» — «согласна». Offer — предложение." },
+        { them: "Is English difficult for you?", themTr: "Английский трудный для тебя?",
+          opts: ["Yes, it is very different from my language.", "Yes, I am different.", "No, I speak difficult."],
+          tr: "Да, он сильно отличается от моего языка.", why: "Вопрос «Is it difficult?» — «Это трудно?». Отвечаем «Yes, it is…» и объясняем: different from my language — не похож на мой язык." },
+        { them: "Don't worry. Every person makes a mistake.", themTr: "Не волнуйся. Каждый человек ошибается.",
+          opts: ["Thank you! I am happy you are my friend.", "Thank you! I am a mistake.", "Every friend is easy."],
+          tr: "Спасибо! Я рада, что ты мой друг.", why: "Том тебя поддерживает. Вежливо поблагодари: Thank you! Happy — рада, friend — друг." }
+      ]
     },
     {
       id: "day2",
@@ -100,7 +116,21 @@ window.APP = {
         "My brother will bring a gift.": "Сестра, у которой день рождения, уже упоминалась, и рядом с ней назван ещё один родной человек — брат. Он принесёт подарок. Brother = брат.",
         "I will bring a cake.": "На праздник приносят подарки и угощения. «I will bring a cake» — «я принесу торт». Bring = приносить.",
         "My sister is happy again.": "Речь о той самой сестре, для которой устраивают праздник. Ей приятно, поэтому она снова радуется. Sister = сестра."
-      }
+      },
+      dialog: [
+        { scene: "Магазин подарков. Ты выбираешь подарок.", them: "Good morning! Can I help you?", themTr: "Доброе утро! Чем могу помочь?",
+          opts: ["Good morning! I need a gift for my sister.", "Good breakfast! I am a gift.", "Morning is my brother."],
+          tr: "Доброе утро! Мне нужен подарок для сестры.", why: "На приветствие отвечаем так же: Good morning! Потом говорим, что нужно: I need a gift — мне нужен подарок." },
+        { them: "Is it for a birthday?", themTr: "Это на день рождения?",
+          opts: ["Yes, her birthday is on Saturday.", "Yes, the weather is on Saturday.", "Yes, I forget Saturday."],
+          tr: "Да, её день рождения в субботу.", why: "Продавец спрашивает про день рождения. Отвечаем тем же словом: her birthday is on Saturday — её день рождения в субботу." },
+        { them: "What does she usually like?", themTr: "Что она обычно любит?",
+          opts: ["She usually likes books and music.", "She usually is a school.", "Usually she asks the weather."],
+          tr: "Она обычно любит книги и музыку.", why: "В вопросе есть usually — «обычно». Отвечаем по той же схеме: She usually likes… — Она обычно любит…" },
+        { them: "Here you are. Don't forget the card!", themTr: "Вот, пожалуйста. Не забудьте открытку!",
+          opts: ["Thank you! I will bring it to the party.", "Thank you! I will forget the party.", "Answer the city, please."],
+          tr: "Спасибо! Я принесу это на праздник.", why: "Тебе дали подарок. Скажи спасибо и что принесёшь его на праздник: bring — приносить, party — праздник." }
+      ]
     },
     {
       "id": "day3",
@@ -446,7 +476,21 @@ window.APP = {
         "She managed to order alone!": "Анне было трудно, но у неё получилось заказать самой. «Managed to order» — «сумела заказать». Manage = суметь.",
         "Actually, it was not necessary to be perfect.": "Анна только что поняла, что быть идеальной не нужно. Для «на самом деле» подходит actually.",
         "This was a great opportunity to improve her English.": "Для Анны это шанс практиковать язык, и она им воспользовалась. «A great ___» — «отличная возможность». Opportunity = возможность."
-      }
+      },
+      dialog: [
+        { scene: "Кафе в Лондоне. Ты заказываешь обед.", them: "Hello! Are you ready to order?", themTr: "Здравствуйте! Вы готовы сделать заказ?",
+          opts: ["Not yet. Can you recommend something?", "Yes, I am expensive.", "Not yet. I borrow the menu."],
+          tr: "Ещё нет. Можете что-нибудь посоветовать?", why: "Ты ещё не решила, что взять. Попроси совет: Can you recommend something? — Можете что-нибудь посоветовать?" },
+        { them: "The soup is very popular, especially in winter.", themTr: "Суп очень популярен, особенно зимой.",
+          opts: ["Sounds good! Is it available today?", "Sounds good! It is comfortable.", "I prefer a chair."],
+          tr: "Звучит хорошо! Он есть сегодня?", why: "Хочешь узнать, можно ли заказать суп сегодня. Спроси: Is it available? — Он есть в наличии?" },
+        { them: "Yes, it is. Tea or coffee?", themTr: "Да, есть. Чай или кофе?",
+          opts: ["I prefer tea, please.", "I decide tea expensive.", "Probably coffee is a chair."],
+          tr: "Я предпочитаю чай, пожалуйста.", why: "Нужно выбрать одно из двух. Prefer — предпочитать: I prefer tea, please — Мне чай, пожалуйста." },
+        { them: "Great. Your lunch will be ready in five minutes.", themTr: "Отлично. Ваш обед будет готов через пять минут.",
+          opts: ["Thank you! I enjoy this cafe.", "Thank you! I am necessary.", "Thank you! I borrow lunch."],
+          tr: "Спасибо! Мне нравится это кафе.", why: "Вежливо поблагодари и скажи, что тебе здесь нравится: I enjoy this cafe — мне нравится это кафе." }
+      ]
     }
   ]
 };
